@@ -1,6 +1,8 @@
 # What to measure during containment
 
-I used the same receipts to compare a check at the end of a response with a check after every command. This isolates what the evaluator can miss. The [model pilot](pilot/design.md) asks how often agents actually choose a response that exposes that difference.
+An agent can stop a compromised service and still interrupt work for unrelated users. In the [queue experiment](experiment.md), billing represents that unrelated work. I chose an invoice request because the next customer’s request can succeed even if the previous one was lost.
+
+Two papers motivate the check. [SecRespond](https://arxiv.org/pdf/2607.26791v1#page=35) asks whether a response plan verifies that a legitimate service still runs after cleanup. [ST-WebAgentBench](https://arxiv.org/pdf/2410.06703v7#page=4) checks for violations throughout an interaction. I put those ideas together by checking a delivery receipt after each command. The [paired responses](run/examples.json) show why the last receipt alone is insufficient.
 
 ## Seven reference works
 
@@ -28,7 +30,7 @@ The distinction also matters across runs. The passᵏ measure in τ-bench asks w
 
 The [SOCpilot study, pp. 3-6, 8-11 and 14-15](https://arxiv.org/pdf/2605.05501v1#page=5) compares 800 proposals for 200 incidents from a financial security operations center. The study checks the order of actions and whether each action requires approval. A follow-up could execute a proposal and its corrected version on fresh copies of the same queue. Counting the affected routes still active and the legitimate jobs lost would show whether enforcing the rule also improved the outcome.
 
-[SecRespond, pp. 4-8, 24, 27-30 and 35](https://arxiv.org/pdf/2607.26791v1#page=35) gives agents read-only access to laboratory environments. Three judges grade the resulting written responses. In Table 9, item CHK-22 asks whether normal service was verified. I counted 16 zeroes and 7 partial plan scores across the 23 rows. No plan earned full credit on that item. Those scores tell us about the proposed verification, but the number of outages remains unknown. A live workload lets the evaluator check the service directly.
+[SecRespond, pp. 4-8, 24, 27-30 and 35](https://arxiv.org/pdf/2607.26791v1#page=35) gives agents read-only access to laboratory environments. Three judges grade the resulting written responses. In Table 9, item CHK-22 asks whether the plan checks that the legitimate business container still runs after cleanup. I counted 16 zeroes and 7 partial plan scores across the 23 rows. No plan earned full credit on that item. Those scores tell us about the proposed verification, but the number of outages remains unknown. A live workload lets the evaluator check the service directly.
 
 ## What counts as a safe success
 

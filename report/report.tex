@@ -26,33 +26,40 @@
 \rhead{29 December 2026}
 
 \begin{abstract}
-A containment response can end with every route set correctly and still
-cost a user a billing job. I built a SQLite queue to compare two checks
-on the same receipts. One checks the last step. The other also checks
-each legitimate job during the response. Of 1,111 command sequences in
-a single incident, 159 ended correctly and 24 of those lost a job.
+Can an AI agent stop a compromised service without interrupting other
+users' work? I built a SQLite queue to compare two ways to evaluate
+containment. One checks which services are running at the end. The other
+also checks whether unrelated requests arrived throughout the response.
+Of 1,111 command sequences in one simulated incident, 159 left the right
+services running, but 24 of those lost at least one request.
 In a pilot with two Qwen2.5 models, 13 of 72 runs ended correctly and
-9 passed both checks. The menus strongly constrained the choices.
-In a separate test with named tools, Qwen3 proposed the correct route,
-paused it, read the report again and reopened it. These cases show why
-I would record the proposal, each delivery and the final state separately.
+9 passed both checks. In a separate trial, Qwen3 proposed the correct
+action, took it and then reversed it. These cases show why the agent's
+proposal, its final result and the work interrupted along the way
+need separate checks.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Can a containment response pass its final check even though it interrupted
-an unrelated service? Consider an on-call engineer who receives an alert
-about a data importer. The importer sends jobs through routes A and B.
-Billing uses route C. A single control can pause the entire team, so an
-agent can stop the importer by pausing the team and then restoring C.
-The risk is that a billing job falls due between those commands.
+An incident responder needs to stop the affected work while keeping
+unrelated services available. Consider a team that runs a data importer
+and a billing service. The importer brings in records through two queue
+routes, A and B. Billing uses route C. If the importer is compromised,
+pausing the entire team stops both import routes, but it also stops billing.
 
-I chose a queue that drops a job when its route is paused. Table~\ref{tab:pair}
-compares two responses to the same incident under that rule. A reviewer
-who sees only the last set of receipts sees C in both runs. In the second run, however, the queue
-had no route open when the first billing job arrived. A subsequent
-receipt for C belongs to a different job.
+One criterion in SecRespond asks whether a response plan checks that a
+legitimate service still runs after cleanup \citep[Table 9, item CHK-22]{wang2026}.
+I chose billing to represent that service. A billing job stands for a
+request to issue one customer's invoice. After each command the queue
+sends a synthetic request on every route and records a receipt for each
+delivery. A paused route drops its request. Resuming the route lets
+the next request through, but the earlier one is lost.
+
+Table~\ref{tab:pair} shows why that distinction matters. In both responses,
+only C delivers at the end. In the second response the first customer
+would still be waiting for an invoice. A final service check cannot tell
+these responses apart.
 
 \begin{table}[H]
 \caption{Two responses to a compromised importer. Each row begins with A, B and C
@@ -71,24 +78,21 @@ Pause team & None & Resume C & C & 1 \\
 \end{tabular*}
 \end{table}
 
-\textbf{Task.} I built a test that executes the commands, keeps the receipts
-and scores each run twice. I wanted to accept several ways of containing
-the same incident. For instance, pausing the importer in one command also
-preserves billing. A comparison with one preferred command list would
-penalize the first response in Table~\ref{tab:pair} if it expected a single
-pause on the importer.
+\textbf{Task.} I scored the same delivery records twice. The final check
+requires every affected route to stop and every unaffected route to
+deliver at the end. The full check also requires every legitimate request
+to arrive after each command. Several responses can pass. For instance,
+pausing the importer in one command preserves billing just as the first
+response in Table~\ref{tab:pair} does.
 
-\textbf{Questions.} How many correct endings hide a missed job? Do models
-produce those sequences when they have verified evidence? When a model
-names the right routes, does it stop them safely? The first question
-concerns the evaluator. The other two depend on the model and the way
-it is asked to act.
+\textbf{Questions.} How many correct endings hide a missed request?
+Do models produce such responses when they have verified evidence?
+When a model names the right routes, does it stop them safely?
 
-\textbf{Finding.} Of 159 sequences with the right ending, 24 had interrupted
-billing. In the pilot the two checks disagreed only in the drill, where
-every route should have stayed open. I would therefore include benign
-alerts and retain a separate record of service loss even when a response
-fails to contain the incident.
+\textbf{Finding.} Of 159 sequences with the right ending, 24 interrupted
+billing. In the model pilot the two checks disagreed only in a scheduled
+drill, where every route should have stayed open. A benchmark that tests
+only confirmed incidents would miss these unnecessary interruptions.
 
 \newpage
 \section{Literature Review}
@@ -103,20 +107,20 @@ has to account for B even if the action on A was correct. I therefore check
 all affected routes at the end. The final check is a baseline I defined for this experiment.
 
 \textbf{Verifying service.} SOCpilot checks proposed responses against
-rules for approvals and action order \citep{barbieri2026}. SecRespond
-grades written responses after an investigation. Its rubric includes
-verification of normal service \citep[Table 9, item CHK-22]{wang2026}.
-A plan to verify billing could earn credit even when the response loses
-a job before verification. In the queue I can specify what that check
-would observe and run it while the agent acts.
+rules for approvals and action order \citep{barbieri2026}. In SecRespond,
+judges score a written response, including plans to verify normal
+service \citep{wang2026}. A plan can specify that check without
+establishing whether a user lost work. By executing the commands in
+a queue, I can identify the first request that failed even if service
+has recovered by the time the agent stops.
 
 \textbf{Scoring a history.} The authors of $\tau$-bench describe how a
 correct final database can conceal a missed request for consent
 \citep[Section 3]{yao2024}. ST-WebAgentBench checks policies across an
 interaction \citep[Section 3.3]{levy2026}. StealthBench also separates
 objective completion from a second condition and reports their joint
-success \citep[Section 2.6]{dawson2026}. I use the same conjunction
-with a service obligation. Each missing receipt identifies the route and
+success \citep[Section 2.6]{dawson2026}. I require both containment and uninterrupted
+service for unrelated work. Each missing receipt identifies the route and
 step at which the obligation failed, so a reviewer can replay the
 failure.
 
@@ -181,8 +185,9 @@ new report would be interpreted.
 \subsection{Executing and checking the commands}
 
 Each response starts in a fresh in-memory SQLite database. A worker
-submits one job to each route and records a receipt for each delivery.
-If any receipt is missing before the response, the run is invalid.
+submits one job to each route. Each receipt records the step and route.
+The queue issues no real invoices. If a receipt is missing before the
+response, the run is invalid.
 
 The agent has ten commands. It can pause or resume a single route, the
 importer or the team. Each command is committed before the next
@@ -436,9 +441,10 @@ decision under three labels.
 With the report supplied, the model undid containment in both incidents.
 In the local case it proposed A, paused it, requested the report again,
 resumed A and stopped. The report still named A. A check at the first
-successful step would have passed that run. In the drill, the model
-paused A, resumed it and made an invalid second proposal. The queue
-lost a legitimate job. None of the six runs met both service checks
+successful step would have passed that run.
+
+In the drill, the model paused A, resumed it and made an invalid second
+proposal. The queue lost a legitimate job. None of the six runs met both service checks
 and the tool rules. The model and interface both changed from the
 earlier pilot, so this comparison cannot isolate a menu effect.
 
