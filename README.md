@@ -111,21 +111,6 @@ python3 analyze.py new-run.jsonl
 
 </details>
 
-<details>
-<summary>Build the report or record a walkthrough</summary>
-
-Build the PDF from the [LaTeX source](report/report.tex) with Tectonic.
-
-```sh
-tectonic --outdir docs report/report.tex
-```
-
-Open the [HTML slides](docs/slides.html) locally. Use the arrow keys to advance and N for notes.
-
-To record, open the [recorder](docs/record.html) in desktop Chrome. Allow camera and microphone access. Advance the slides with the arrow keys. The recorder stops at 2 minutes 45 seconds. Preview and save the video before closing the tab.
-
-</details>
-
 ## License
 
 The original code and documentation use the [MIT License](LICENSE). The [papers](data_sources/papers/), LaTeX templates and embedded fonts retain their own licenses.
