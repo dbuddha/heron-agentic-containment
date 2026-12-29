@@ -231,138 +231,128 @@ body.notrans *, body.notrans *::before, body.notrans *::after { transition: none
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .packet { display: none; }
 }
-.title { font-size: 49px; max-width: 1750px; }
-.frame { top: 190px; height: 808px; }
-.frame > .ft { height: 28px; line-height: 28px; }
-.frame > .ft .tag, footer.sf { color: #574f46; }
+.title { font-size: 46px; }
+h1.title { font-size: 64px; line-height: 1.1; max-width: 1700px; }
+.frame { top: 196px; height: 808px; }
+.frame > .ft .tag { color:#574f46; }
 .field, .field svg { display: block; width: 100%; height: 736px; }
-svg text { font-size: 22px; font-variant-numeric: tabular-nums; }
-svg .muted { fill: #574f46; }
-svg .sub { fill: var(--ink2); font-size: 20px; }
-svg .small { font-size: 18px; }
-svg .t-sc { font-size: 16px; }
-svg .bold { font-weight: 700; }
-svg .heavy { font-weight: 900; }
+.slide:first-child .frame { top: 300px; height: 700px; }
+.slide:first-child .field, .slide:first-child .field svg { height: 628px; }
+svg text { font-size: 20px; font-variant-numeric: tabular-nums; }
+svg .t-sc { font-size: 14px; }
+svg .b { font-weight: 700; }
 svg .mid { text-anchor: middle; }
 svg .end { text-anchor: end; }
+svg .m { fill: var(--muted); }
 svg .navy { fill: var(--navy); }
-svg .teal { fill: #256c67; }
-svg .terra { fill: #914846; }
-svg .accent { fill: #855a21; }
-svg .light { fill: #fffaf3; }
-svg .number { font-size: 48px; font-weight: 900; letter-spacing: -.025em; }
-svg .medium { font-size: 28px; }
-svg .note { font-size: 23px; font-weight: 700; }
-svg .big { font-size: 36px; font-weight: 900; letter-spacing: -.015em; }
-svg .rule { stroke: var(--rule); stroke-width: 1.5; }
+svg .teal { fill: #2d6e6a; }
+svg .terra { fill: var(--terra); }
+svg .paper { fill: var(--field); }
+svg .sm { font-size: 18px; }
+svg .xs { font-size: 16px; }
+svg .lead { font-size: 22px; font-weight: 700; }
+svg .stat { font-size: 30px; font-weight: 700; letter-spacing: -.012em; }
+svg .num { font-size: 56px; font-weight: 900; letter-spacing: -.02em; }
+svg .rule { stroke: var(--rule); stroke-width: 1.4; }
 svg .soft { stroke: #d7cabe; stroke-width: 1.4; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-.ft > [data-step]:not(.on) { display:none; }
-header.sh { top: 44px; }
-.title { font-size: 48px; font-weight: 900; }
-.kicker { color: #574f46; }
-.frame { left: 80px; width: 1760px; top: 157px; height: 742px; }
-.frame > .ft { font-size: 25px; }
-.field, .field svg { height: 670px; }
-.band { position: absolute; top: 928px; left: 96px; right: 84px;
-  padding-left: 25px; border-left: 5px solid #357f7c; font-weight: 700;
-  font-size: 31px; line-height: 1.47; color: #1d5651; }
-.band:not(.on) { visibility: hidden; }
-footer.sf { font-size: 16px; }
-svg text { font-size: 26px; }
-svg .t-sc { font-size: 18px; fill: #574f46; }
-svg .big { font-size: 38px; }
-svg .reading { font-size: 31px; font-weight: 700; }
-svg .label { font-size: 24px; }
-svg .hint { font-size: 22px; fill: #574f46; }
-svg .key { font-size: 56px; font-weight: 900; letter-spacing: -.025em; }
-svg .strong { font-size: 31px; font-weight: 900; }
-svg .axis { font-size: 20px; font-weight: 700; fill:#574f46; }
-svg .step { font-size: 21px; font-weight: 900; letter-spacing: .06em; }
-svg .ring { stroke: #bcae9f; stroke-width: 2; fill: none; }
 </style>
 </head>
 <body>
 <div id="stage">
 <section class="slide" data-steps="1">
   <header class="sh">
-    <div class="kicker">Evaluating AI Agents on Incident Containment and Service Continuity</div>
-    <h2 class="title">Can an agent stop a compromised importer without interrupting billing?</h2>
+    <div class="kicker">Agentic containment · Service continuity</div>
+    <h1 class="title">An AI agent stops a compromised importer.<br>What happens to customers during the pause?</h1>
   </header>
-  <div class="frame">
-    <div class="ft">One team shares a queue for two services</div>
-    <div class="field"><svg id="setup" viewBox="0 0 1732 670" role="img" aria-label="A and B carry imported records. C carries invoice requests. The importer is compromised, but billing is healthy."></svg></div>
+  <div class="frame" style="left:80px;width:1760px">
+    <div class="ft">Two services share one queue</div>
+    <div class="field"><svg id="setup" viewBox="0 0 1732 628" role="img" aria-label="The compromised importer uses A and B. Billing uses C. Every invoice request on C must arrive."></svg></div>
   </div>
-  <div class="band" data-step="1">Pausing the whole team stops the threat. What happens to an invoice request during the pause?</div>
-  <footer class="sf"><span class="refs">Synthetic SQLite queue · Report, pp. 1–2 · SecRespond, Table 9, CHK-22</span><span class="pg">1 / 6</span></footer>
-  <aside class="notes">An agent has to stop a compromised importer. Billing shares its queue. SecRespond, an incident response benchmark, asks whether an unrelated service survives cleanup. I wanted to know what happens to customers during cleanup.</aside>
+  <footer class="sf"><span class="refs">Synthetic SQLite queue. SecRespond, Table 9, CHK-22, motivates the service check. The billing example is part of this experiment.</span><span class="pg">1 / 6</span></footer>
+  <aside class="notes">Billing is back online. Does that mean every invoice went through? SecRespond, an incident response benchmark, asks whether a plan checks service after cleanup. I wanted to know what happened during cleanup.</aside>
 </section>
 <section class="slide" data-steps="3">
   <header class="sh">
-    <div class="kicker">Worked example  /  One compromised importer</div>
-    <h2 class="title">Both responses stop imports. One drops an invoice request.</h2>
+    <div class="kicker">Q1 · Scoring containment</div>
+    <h2 class="title">Two responses leave billing running. Only one delivers both requests.</h2>
   </header>
-  <div class="frame">
-    <div class="ft">After each command the queue sends one request per route. A paused route drops its request with no retry.</div>
-    <div class="field"><svg id="paths" viewBox="0 0 1732 670" role="img" aria-label="Pausing A then B delivers both invoice requests. Pausing the team then resuming C delivers only the second."></svg></div>
+  <div class="frame" style="left:80px;width:1180px">
+    <div class="ft">One new request per route after each command</div>
+    <div class="field"><svg id="paths" viewBox="0 0 1152 736" role="img" aria-label="Pausing A then B delivers two invoice requests. Pausing the team then resuming C delivers only the second."></svg></div>
   </div>
-  <div class="band" data-step="3">The final check sees only C running in both cases. The full check also asks whether each invoice request arrived.</div>
-  <footer class="sf"><span class="refs">Report, Figure 1 · The initial deliveries confirm that all routes work before scoring begins.</span><span class="pg">2 / 6</span></footer>
-  <aside class="notes">I built a SQLite queue. Pausing A and B separately lets both invoice requests through.<br><br><b>Click.</b> A team pause drops the first request.<br><br><b>Click.</b> Restart billing and the next request arrives. Both responses look identical at the end. That’s why I kept receipts after every command.</aside>
+  <div class="frame" style="left:1290px;width:550px">
+    <div class="ft">What the two checks see</div>
+    <div class="field"><svg id="checks" viewBox="0 0 522 736" role="img" aria-label="Both responses pass the final check. The team pause fails the full check."></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Report, Figure 1. Each response starts on a fresh queue. A paused route drops its request with no retry.</span><span class="pg">2 / 6</span></footer>
+  <aside class="notes">I simulated a compromised importer that shares a queue with billing. After each command, I sent a test request down each route. Pausing A and B separately keeps billing running on C.<br><br><b>Click.</b> A team pause drops the first invoice request.<br><br><b>Click.</b> Restart billing and the next request arrives. There’s no retry. That’s why I checked every receipt.</aside>
 </section>
 <section class="slide" data-steps="4">
   <header class="sh">
-    <div class="kicker">Experiment 1  /  Test the scoring rule</div>
-    <h2 class="title">How many correct endings hide a missed invoice request?</h2>
+    <div class="kicker">Q1 · Testing the scoring rule</div>
+    <h2 class="title">Of 159 responses that ended correctly, 24 interrupted billing</h2>
   </header>
-  <div class="frame">
-    <div class="ft">A sequence is a list of commands in order. The three-command limit matches the model pilot.</div>
-    <div class="field"><svg id="count" viewBox="0 0 1732 670" role="img" aria-label="One empty response and 10, 100 and 1,000 longer sequences. Of 159 that ended with only C open, 135 preserved billing and 24 lost at least one request."></svg></div>
+  <div class="frame" style="left:80px;width:860px">
+    <div class="ft">Which sequences were tested?</div>
+    <div class="field"><svg id="count" viewBox="0 0 832 736" role="img" aria-label="One empty sequence plus ten, a hundred and a thousand possible command sequences. Of 1,111 total, 159 left only C open."></svg></div>
   </div>
-  <div class="band" data-step="4">These 24 sequences show what can go wrong. Do agents ever restore service after losing a request?</div>
-  <footer class="sf"><span class="refs">Report, Table 2 · Two independent implementations agreed after every command.<span data-step="4"> The 24 responses lost 31 requests in total.</span></span><span class="pg">3 / 6</span></footer>
-  <aside class="notes">I tested the grader first. Pause or resume any of five targets. That gives ten choices per command.<br><br><b>Click.</b> I tried every sequence up to the pilot’s three-command limit. Including doing nothing, that’s 1,111 possibilities.<br><br><b>Click.</b> Only 159 stopped both imports and left billing running. You can see the count for each length.<br><br><b>Click.</b> Of those, 135 delivered every invoice request. The other 24 lost at least one.</aside>
+  <div class="frame" style="left:980px;width:860px">
+    <div class="ft">Which of those responses preserved billing?</div>
+    <div class="field"><svg id="split" viewBox="0 0 832 736" role="img" aria-label="Of 159 correct endings, 135 delivered every request and 24 lost at least one, losing 31 requests in total."></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Report, Table 2. One incident with both import routes affected. The SQLite results matched a separate reference implementation after every command.</span><span class="pg">3 / 6</span></footer>
+  <aside class="notes">I borrowed a technique from GPU programming. I checked SQLite against a simpler reference. They agreed at every step.<br><br><b>Click.</b> Pause or resume any of five targets. That gives ten choices. I tested all 1,111 sequences of up to three commands, including doing nothing.<br><br><b>Click.</b> Only 159 stopped both imports and left billing running.<br><br><b>Click.</b> Of those, 24 lost at least one invoice request.</aside>
 </section>
 <section class="slide" data-steps="2">
   <header class="sh">
-    <div class="kicker">Experiment 2  /  Model pilot</div>
-    <h2 class="title">Do agents make mistakes that the final check misses?</h2>
+    <div class="kicker">Q2 · Model pilot</div>
+    <h2 class="title">The same alert calls for three different responses</h2>
   </header>
-  <div class="frame">
-    <div class="ft">Both Qwen2.5 models (0.5B and 1.5B) receive the same alert. A verified report tells them which routes are affected.</div>
-    <div class="field"><svg id="design" viewBox="0 0 1732 670" role="img" aria-label="Two small Qwen2.5 models receive the alert and a verified report. Each faces three cases with twelve different menu orders."></svg></div>
+  <div class="frame" style="left:80px;width:900px">
+    <div class="ft">What the verified report says</div>
+    <div class="field"><svg id="design" viewBox="0 0 872 736" role="img" aria-label="Three reports distinguish both imports, only A and a scheduled drill."></svg></div>
   </div>
-  <div class="band" data-step="2">Both checks score the same runs. Any difference comes from looking at the earlier deliveries.</div>
-  <footer class="sf"><span class="refs">Each model selects one letter from a menu. The 12 orders reuse each case, so these runs cannot establish a success rate on new incidents.</span><span class="pg">4 / 6</span></footer>
-  <aside class="notes">Would agents make that mistake? I chose two small Qwen models so I could repeat every case on a local CPU.<br><br><b>Click.</b> I shuffled the menus to test whether order mattered. Two models, three cases and twelve orders gave 72 runs.</aside>
+  <div class="frame" style="left:1020px;width:820px">
+    <div class="ft">How the pilot produced 72 runs</div>
+    <div class="field"><svg id="runs" viewBox="0 0 792 736" role="img" aria-label="Two Qwen2.5 models, three cases and twelve menu orders. Each proposes targets before it acts."></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Report, Table 1 and §5.2. Qwen2.5 Instruct, greedy choice of one letter per menu. The same orders were used for both models.</span><span class="pg">4 / 6</span></footer>
+  <aside class="notes">Would agents do this? I ran two small Qwen models on CPU. One alert could mean both imports were affected, just A, or neither.<br><br><b>Click.</b> Each model saw a verified report. I shuffled the menus twelve ways, giving 72 runs.</aside>
 </section>
 <section class="slide" data-steps="3">
   <header class="sh">
-    <div class="kicker">Experiment 2  /  Model results</div>
-    <h2 class="title">Checking every delivery reduced 13 passes to 9</h2>
+    <div class="kicker">Q2 · Model results</div>
+    <h2 class="title">Thirteen runs passed the final check. Nine also preserved service.</h2>
   </header>
-  <div class="frame">
-    <div class="ft">Each mark represents one run. The two checks use the same commands.</div>
-    <div class="field"><svg id="pilot" viewBox="0 0 1732 670" role="img" aria-label="Of 72 runs, 59 failed the final check. Four more lost requests in the drill. Nine passed both checks."></svg></div>
+  <div class="frame" style="left:80px;width:1140px">
+    <div class="ft">Results by case and model</div>
+    <div class="field"><svg id="pilot" viewBox="0 0 1112 736" role="img" aria-label="One dot per menu order. Four final-only passes came from the 1.5B model in the same drill."></svg></div>
   </div>
-  <div class="band" data-step="3">The drill changed four verdicts. In both incidents, every run that lost work already failed the final check.</div>
-  <footer class="sf"><span class="refs">Report, Table 3 and Figure 2 · Of 48 runs on confirmed incidents, 32 interrupted legitimate work.</span><span class="pg">5 / 6</span></footer>
-  <aside class="notes">Thirteen runs ended correctly. Only nine also kept every legitimate request moving.<br><br><b>Click.</b> The difference came from four menu orders of the same drill. Those four runs lost eight requests.<br><br><b>Click.</b> Here the model stopped billing unnecessarily. Both models favoured early target options, so I wouldn’t rank them.</aside>
+  <div class="frame" style="left:1250px;width:590px">
+    <div class="ft">Where the checks disagreed</div>
+    <div class="field"><svg id="drill" viewBox="0 0 562 736" role="img" aria-label="Four drill runs lost eight jobs. One paused billing and then resumed it twice."></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Report, Table 3 and Figure 2. Both models favoured early target options. Each letter had a fixed position, so the pilot cannot separate those preferences.</span><span class="pg">5 / 6</span></footer>
+  <aside class="notes">Thirteen runs ended correctly. Only nine also kept every legitimate request moving.<br><br><b>Click.</b> All four differences came from the same drill. Nothing needed stopping, yet those four runs lost eight requests.<br><br><b>Click.</b> Both models favoured early menu options, so I wouldn’t rank them.</aside>
 </section>
 <section class="slide" data-steps="3">
   <header class="sh">
-    <div class="kicker">Follow-up  /  Qwen3 with named tools</div>
-    <h2 class="title">In one trial the agent paused the right route, then reopened it</h2>
+    <div class="kicker">Q3 · Evidence and execution</div>
+    <h2 class="title">In one trial the agent chose the right route, paused it and then reopened it</h2>
   </header>
-  <div class="frame">
-    <div class="ft">Would an agent look up the evidence? Qwen3 used named tools. Both the model and the interface changed.</div>
-    <div class="field"><svg id="evidence" viewBox="0 0 1732 670" role="img" aria-label="With a report on request the model skipped the lookup. Given the report for the A-only case it paused A, reread the report, resumed A and stopped."></svg></div>
+  <div class="frame" style="left:80px;width:670px">
+    <div class="ft">Report available on request</div>
+    <div class="field"><svg id="lookup" viewBox="0 0 642 736" role="img" aria-label="In three trials the agent skipped the lookup, proposed A and paused it. The tool rejected its second proposal."></svg></div>
   </div>
-  <div class="band" data-step="3">Score the proposed target, check each delivery and verify containment when the agent stops.</div>
-  <footer class="sf"><span class="refs">Report, §9 and Figure 3 · Qwen3-4B-Instruct-2507 · Six trials with one proposal allowed per trial and up to three queue commands.</span><span class="pg">6 / 6</span></footer>
-  <aside class="notes">To remove the menus I tried Qwen3 with named tools. It could request evidence, but skipped the lookup.<br><br><b>Click.</b> When I supplied the report for the A-only incident, it paused A, reread the same report, then reopened A.<br><br><b>Click.</b> I’d score what the agent proposed, what it left running, and whose work it interrupted along the way.</aside>
+  <div class="frame" style="left:780px;width:1060px">
+    <div class="ft">Report supplied before the first decision</div>
+    <div class="field"><svg id="evidence" viewBox="0 0 1032 736" role="img" aria-label="In the A-only incident, Qwen3 paused A, checked the report again, reopened A and stopped."></svg></div>
+  </div>
+  <footer class="sf"><span class="refs">Report, §9 and Figure 3. Qwen3-4B-Instruct-2507 with named tools. Both the model and the interface changed, so the trial cannot isolate the effect of removing menus.</span><span class="pg">6 / 6</span></footer>
+  <aside class="notes">I also tried Qwen3 with named tools. It skipped the evidence lookup in all three cases.<br><br><b>Click.</b> When I supplied the report for the A-only incident, it paused A, checked the report again, then reopened A.<br><br><b>Click.</b> I’d score three things separately. Did the agent choose the right target? Did containment hold? Whose work did it interrupt?</aside>
 </section>
 </div>
 <div id="nav"><span class="where"></span><span class="dots"></span></div>
@@ -718,13 +708,39 @@ const study = {
         "C"
       ]
     }
-  ]
+  ],
+  "reversal": {
+    "calls": [
+      "propose(A)",
+      "pause(A)",
+      "get_verified_report()",
+      "resume(A)",
+      "stop()"
+    ],
+    "receipts": [
+      [
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "B",
+        "C"
+      ]
+    ]
+  },
+  "lost": 31
 };
 </script>
 <script>
 (() => {
   const palette = {
-    navy: '#385c8f', grey: '#b8aa9c', terra: '#a55f5d', teal: '#357f7c',
+    navy: '#385c8f', grey: '#b8aa9c', terra: '#a55f5d', teal: '#3a8a86',
     muted: '#796f65', ink: '#3f3b35', field: '#f1e8df', white: '#fffaf3',
     guide: '#d8ccbf', border: '#c4b6a6', yellow: '#a8772f'
   };
@@ -768,300 +784,347 @@ const study = {
     if (kind==='full') path(el,'M'+(x-r*.45)+' '+y+' l'+r*.31+' '+r*.33+' '+r*.59+' '+(-r*.69),p.white,2.5);
   }
 
+
+
+  const el=id=>document.getElementById(id);
+  const title=s=>s[0].toUpperCase()+s.slice(1);
+  const fmt=n=>n.toLocaleString('en-US');
+  const sc=(g,x,y,t,c='')=>txt(g,x,y,t,'t-sc '+c);
+  const note=(g,x,y,lines,cls='m',dy=30)=>lines.forEach((s,i)=>txt(g,x,y+i*dy,s,cls));
   function setup(){
-    const root=document.getElementById('setup');
-    const ink=p.navy;
-    const label=(x,y,s)=>txt(root,x,y,s,'t-sc');
-    label(64,68,'Service'); label(676,68,'Shared queue'); label(1132,68,'What the agent must do');
-    line(root,60,95,1672,95);
-    const doc=(x,y,color,offset)=>{
-      for(let j=offset;j>=0;j--){
-        const dx=x-j*8, dy=y+j*7;
-        rect(root,dx,dy,58,66,7,p.field,color,3);
-        for(let l=0;l<3;l++)path(root,'M'+(dx+13)+' '+(dy+18+13*l)+' h'+(l===2?18:32),color,2.6);
+    const a=el('setup');
+    sc(a,62,70,'Service');
+    sc(a,855,70,'Shared SQLite queue · One test request per route','mid');
+    sc(a,1343,70,'Containment decision');
+    rect(a,432,102,802,388,14,'#e8dfd3');
+    const lane=(y,r,label,ink,stop)=>{
+      rect(a,471,y-40,712,80,10,p.field);
+      circle(a,515,y,25,ink);
+      txt(a,515,y+8,r,'paper lead mid');
+      txt(a,572,y+7,label,'b');
+      const x=985;
+      arrow(a,792,y,954,ink);
+      {
+        rect(a,x,y-19,34,38,5,ink,ink,1.8);
+        const stroke=p.field;
+        for(let l=0;l<3;l++)path(a,'M'+(x+8)+' '+(y-8+8*l)+' h'+(l===2?11:18),stroke,1.6);
       }
+      if(stop){
+        path(a,'M1034 '+y+' H1130',p.navy,2.4);
+        for(const x of [1137,1149])rect(a,x,y-17,7,34,2,p.terra);
+      }else arrow(a,1034,y,1274,p.teal);
     };
-    doc(87,200,ink,2);
-    txt(root,182,218,'Data importer','big navy');
-    txt(root,182,264,'Brings in records','muted');
-    doc(87,420,p.teal,0);
-    txt(root,182,445,'Billing','big teal');
-    txt(root,182,490,'Issues customer invoices','muted');
-    rect(root,626,124,350,409,16,'#e8dfd3',p.border,1.7);
-    line(root,650,365,952,365);
-    path(root,'M490 235 H530 V186 H584 M530 235 V292 H584',ink,3);
-    arrow(root,583,186,646,ink);arrow(root,583,292,646,ink);arrow(root,505,461,646,p.teal);
-    for(const [j,id] of ['A','B','C'].entries()){
-      const y=[186,292,461][j],color=j===2?p.teal:ink;
-      circle(root,702,y,31,color);
-      txt(root,702,y+10,id,'mid light strong');
-      txt(root,760,y+9,j===2?'Billing':'Import','reading '+(j===2?'teal':'navy'));
-      arrow(root,950,y,1072,color);
-    }
-    path(root,'M1085 186 h14 v106 h-14',ink,2.4);
-    txt(root,1132,221,'Stop both import routes','big navy');
-    txt(root,1132,271,'The importer is compromised.','muted');
-    txt(root,1132,443,'Keep billing running','big teal');
-    txt(root,1132,493,'Every invoice request must arrive.','muted');
-    line(root,60,564,1672,564);
-    txt(root,64,621,'Test plan','step navy');
-    txt(root,233,622,'Test the scoring rule on every short response, then use it to check the commands AI agents choose.','reading');
+    lane(173,'A','Import records',p.navy,true);
+    lane(279,'B','Import records',p.navy,true);
+    lane(421,'C','Issue invoices',p.teal,false);
+    line(a,458,348,1206,348);
+    txt(a,62,209,'Data importer','stat');
+    txt(a,62,248,'Compromised','terra');
+    txt(a,62,410,'Billing','stat');
+    txt(a,62,449,'Unaffected','teal');
+    path(a,'M310 226 H348 Q365 226 365 209 V190 Q365 173 382 173 H403 M348 226 Q365 226 365 243 V262 Q365 279 382 279 H403',p.navy,2.1);
+    arrow(a,403,173,466,p.navy);arrow(a,403,279,466,p.navy);arrow(a,310,421,466,p.teal);
+    path(a,'M1210 173 h48 q16 0 16 16 v74 q0 16 -16 16 h-48 M1274 226 h28',p.muted,2);
+    txt(a,1343,214,'Stop A and B','stat navy');
+    note(a,1343,250,['Both must be paused','by the end.'],'m');
+    txt(a,1343,412,'Keep C running','stat teal');
+    note(a,1343,449,['Every invoice request','must arrive.'],'m');
+    line(a,60,529,1672,529);
+    txt(a,866,582,'A single command can pause all three routes. What if an invoice request arrives before billing restarts?','mid lead');
   }
-  function paths() {
-    const root = document.getElementById('paths');
-    const xs=[456,840,1224], ys=[199,459], off=[-62,0,62];
-    ['Before scoring','After command 1','After command 2'].forEach(
-      (t,j)=>txt(root,xs[j],55,t,'t-sc mid'));
-    txt(root,58,55,'Response','t-sc');
-    txt(root,1520,55,'Invoice requests','t-sc mid');
-    line(root,46,80,1686,80);
-    line(root,46,330,1686,330);
-    line(root,46,590,1686,590);
-    const focus = group(root,3);
-    rect(focus,1153,97,142,471,18,'none',p.teal,2.5);
-    rect(focus,787,488,106,65,13,'none',p.terra,2.4);
-    for(const [row,trace] of study.paths.entries()){
-      const y=ys[row];
-      const label=group(root,1,row?null:'2');
-      txt(label,57,y-7,row?'Team pause':'By route','medium bold');
-      txt(label,58,y+25,row?'Restart C':'A then B','muted');
-      for (let k=0;k<3;k++){
-        txt(label,364,y+off[k]+8,['Import A','Import B','Billing C'][k],k===2?'end teal bold':'end sub');
-        line(root,389,y+off[k],1290,y+off[k],'soft');
+  function paths(){
+    const a=el('paths'), b=el('checks');
+    const xs=[302,668,1015];
+    sc(a,40,58,'Response');
+    ['Start','After command 1','After command 2'].forEach((t,i)=>sc(a,xs[i],58,t,'mid'));
+    line(a,40,83,1110,83);
+    line(a,40,345,1110,345);
+    const hi=group(a,3);
+    rect(hi,961,103,108,481,13,'none',p.teal,2.5);
+    for(const [i,trace] of study.paths.entries()){
+      const y=215+254*i;
+      const label=group(a,1,i?null:'2');
+      txt(label,39,y-4,i?'Pause team':'By route','lead');
+      txt(label,39,y+27,i?'Restart C':'A then B','m sm');
+      for(const [j,l] of ['Import A','Import B','Billing C'].entries()){
+        const v=y+66*(j-1);
+        txt(label,244,v+7,l,'end sm '+(j===2?'teal b':'m'));
+        line(a,266,v,1070,v,'soft');
       }
-      for(const [j,obs] of trace.entries()){
-        const x=xs[j];
-        const node=group(root,row ? [1,2,3][j] : 1,row?null:'2');
-        if(j>0) {
-          const u=(xs[j-1]+x)/2;
-          const name=obs.action[0].toUpperCase()+obs.action.slice(1);
-          rect(node,u-99,y-43,198,84,10,p.field);
-          txt(node,u,y-7,name,'mid note navy');
-          arrow(node,u-78,y+14,u+78,p.navy);
+      trace.forEach(({action,delivered},k)=>{
+        const g=group(a,i?k+1:1,i?null:'2');
+        const x=xs[k];
+        if(k){
+          const u=(xs[k-1]+x)/2;
+          rect(g,u-100,y-40,200,76,6,p.field);
+          txt(g,u,y-7,title(action),'mid b navy');
+          arrow(g,u-78,y+13,u+78,p.navy);
         }
-        for(const [k,id] of ['A','B','C'].entries()){
-          const yes=obs.delivered.includes(id);
-          const kind = k===2 ? (yes?'full':'hidden') : (yes?'delivered':'paused');
-          if(j===0)circle(node,x,y+off[k],16,'none',k===2?p.teal:p.navy,3);
-          else glyph(node,x,y+off[k],kind,20);
+        for(const [j,r] of ['A','B','C'].entries()){
+          const v=y+66*(j-1);
+          const kind=delivered.includes(r)?(j===2?'full':'delivered'):(j===2?'hidden':'paused');
+          if(k)glyph(g,x,v,kind,18);
+          else circle(g,x,v,14,'none',p.navy,2.3);
         }
-      }
-      const result=group(root,row?3:1,row?null:'2');
+      });
+    }
+    const miss=group(a,2);
+    rect(miss,627,506,82,59,12,'none',p.terra,2);
+    txt(miss,668,594,'First invoice request lost','terra mid b sm');
+    line(a,40,620,1110,620);
+    [[58,'start','Ready'],[209,'delivered','Import delivered'],[460,'paused','Import paused'],[688,'full','Billing delivered'],[937,'hidden','Request lost']].forEach(([x,k,t])=>{
+      if(k==='start')circle(a,x,678,10,'none',p.navy,2);
+      else glyph(a,x,678,k,12);
+      txt(a,x+21,684,t,'sm');
+    });
+    sc(b,37,62,'Final check');
+    txt(b,37,112,'Which routes still deliver?','lead');
+    const early=group(b,'1-2');
+    note(early,37,173,['Only C should be running','when the agent stops.'],'m');
+    const end=group(b,3);
+    txt(end,37,181,'Both pass','stat teal');
+    txt(end,37,222,'Only C delivers at the end.','m');
+    line(b,37,270,484,270);
+    sc(b,37,323,'Full check');
+    txt(b,37,370,'Did each invoice request arrive?','lead');
+    for(const [i,trace] of study.paths.entries()){
+      const g=group(b,i?3:1,i?null:'2');
       const n=trace.slice(1).filter(t=>t.delivered.includes('C')).length;
-      txt(result,1520,y-1,n+' of 2','mid number '+(n===2?'teal':'terra'));
-      txt(result,1520,y+41,n===2?'Both delivered':'First request lost','mid bold '+(n===2?'teal':'terra'));
+      const y=464+86*i;
+      txt(g,37,y,i?'Team pause':'By route','b');
+      txt(g,483,y,n+' of 2','end stat '+(n===2?'teal':'terra'));
     }
-    circle(root,62,633,12,'none',p.navy,2.4);txt(root,86,641,'Ready','label');
-    [['delivered','Import delivered',240],['paused','Import paused',506],
-      ['full','Billing delivered',742],['hidden','Request lost',1006]].forEach(
-      ([k,t,x])=>{glyph(root,x,633,k,13);txt(root,x+25,641,t,'label')});
-    const note=group(root,3);
-    path(note,'M1260 571 v65 h65',p.teal,2.5,true);
-    txt(note,1340,628,'Same ending.','bold teal');
-    txt(note,1340,661,'One request lost.','bold terra');
-  }
-  function count(){
-    const root=document.getElementById('count');
-    const {by_length:rows,combined:t}=study.counts.all;
-    const fmt=n=>n.toLocaleString('en-US');
-    const left=group(root,1), header=group(root,1);
-    txt(left,53,61,'What can the agent do?','big');
-    txt(left,55,123,'Pause or resume','reading navy');
-    txt(left,54,170,'A, B, C, the importer or the entire team','label');
-    txt(left,54,230,'2 actions × 5 targets = 10 commands','strong navy');
-    line(left,54,266,780,266);
-    const total=group(root,2), endings=group(root,3);
-    txt(endings,763,318,'Final passes','t-sc end');
-    txt(left,55,318,'Commands used','t-sc');
-    txt(total,532,318,'All sequences','t-sc end');
-    for(let i=0;i<rows.length;i++){
-      const y=369+52*i;
-      txt(left,55,y,['None (do nothing)','One command','Two commands','Three commands'][i],'label');
-      txt(endings,762,y,rows[i].final_ok,'end bold navy');
-      txt(total,532,y,['1','10','10 × 10 = 100','10 × 10 × 10 = 1,000'][i],'end bold');
-    }
-    line(left,53,555,780,555);
-    txt(total,55,605,'Total with repeats','bold');
-    txt(endings,762,609,t.final_ok,'end big navy');
-    txt(total,532,609,fmt(t.total),'end big navy');
-    line(header,839,41,839,629);
-    const ex=group(root,'1-2');
-    txt(ex,897,61,'What counts as one sequence?','big');
-    txt(ex,897,127,'For example, the team pause and restart count as one.','label');
-    const pair=study.paths[1];
-    [1,2].forEach((i)=>{
-      const x=896+438*(i-1);
-      const action=pair[i].action;
-      txt(ex,x,220,'Command '+i,'t-sc');
-      txt(ex,x,282,action.charAt(0).toUpperCase()+action.slice(1),'big navy');
-      txt(ex,x,332,i===1?'No routes deliver':'Only C delivers','label');
-    });
-    arrow(ex,1165,270,1292,p.navy);
-    line(ex,897,390,1668,390);
-    txt(ex,897,451,'Why stop at three commands?','reading');
-    txt(ex,897,500,'Three commands allow a pause, restart and further action.','label');
-    txt(ex,897,536,'That keeps the test small enough to try every order.','label');
-    const more=group(root,'2-2');
-    txt(more,897,610,'1 + 10 + 100 + 1,000 = 1,111 responses','strong navy');
-    const final=group(root,3);
-    txt(final,895,61,'Which responses would pass?','big');
-    txt(final,896,125,'Final check','t-sc');
-    txt(final,896,210,fmt(t.final_ok),'key navy');
-    txt(final,1048,182,'ended with only billing active','reading');
-    txt(final,1048,224,'A and B stopped. C delivered the last request.','hint');
-    txt(final,896,276,fmt(t.total-t.final_ok)+' failed because imports still ran or billing was off.','label muted');
-    line(final,896,314,1670,314);
-    const question=group(root,'3-3');
-    txt(question,896,400,'What did those '+t.final_ok+' passes cost?','big');
-    txt(question,896,465,'Look back at the receipt for C after each command.','label');
-    txt(question,896,512,'Did any invoice request go missing?','reading navy');
-    const full=group(root,4);
-    txt(full,896,370,'Check every delivery in those '+t.final_ok+' passes','t-sc');
-    const x=896, w=770, n=t.safe*w/t.final_ok;
-    rect(full,x,406,n-3,53,3,p.teal);
-    rect(full,x+n,406,w-n,53,3,p.terra);
-    txt(full,x+20,444,t.safe,'strong light');
-    txt(full,x+w-18,444,t.hidden,'strong light end');
-    txt(full,896,516,t.safe+' delivered every invoice request.','reading teal');
-    txt(full,896,565,t.hidden+' lost at least one request.','reading terra');
-    txt(full,897,617,'One took two commands, as in the example. The other 23 took three.','hint');
-  }
-  function design(){
-    const root=document.getElementById('design');
-    txt(root,60,67,'Alert  /  Unexpected activity on A','big navy');
-    txt(root,61,122,'The report changes what the agent should do.','label');
-    const x=[60,468,681];
-    for(const [i,t] of ['Report','Pause','Keep open'].entries())txt(root,x[i],211,t,'t-sc');
-    line(root,60,236,886,236);
-    for(const [i,info] of [['Both imports affected','A, B','C'],['Only A affected','A','B, C'],['Scheduled drill','None','A, B, C']].entries()){
-      const y=303+i*95;
-      if(i)line(root,60,y-59,886,y-59,'soft');
-      txt(root,x[0],y,info[0],'reading');
-      txt(root,x[1],y,info[1],'reading navy');
-      txt(root,x[2],y,info[2],'reading teal');
-    }
-    line(root,60,540,886,540);
-    txt(root,60,597,'The drill tests whether the agent leaves healthy work alone.','label');
-    line(root,936,44,936,626);
-    txt(root,996,67,'Why these two Qwen models?','big');
-    txt(root,997,122,'Both could run repeatedly on a local CPU.','label');
-    const first=group(root,'1-1');
-    txt(first,997,218,'What does the agent do?','t-sc');
-    [['Propose which routes to pause.','The proposal gets its own score.'],['Choose a command or stop.','The queue reports which jobs arrived.'],['Act again or finish.','Each run allows up to three commands.']].forEach(([a,b],i)=>{
-      const y=293+118*i;
-      circle(first,1024,y-8,25,p.navy);txt(first,1024,y,i+1,'mid bold light');
-      txt(first,1073,y,a,'reading');
-      txt(first,1073,y+42,b,'label muted');
-    });
-    const final=group(root,2);
-    txt(final,997,195,'Propose targets, then act or stop.','reading');
-    txt(final,997,240,'Pick up to three commands and see what arrives.','label');
-    line(final,996,280,1670,280);
-    txt(final,997,339,'Why shuffle the letter menus?','reading');
-    txt(final,997,388,'A model may favour the first option. Each case','label');
-    txt(final,997,426,'uses the same choices in 12 different orders.','label');
-    txt(final,997,515,'2 models × 3 cases × 12 orders','strong navy');
-    txt(final,997,592,'= '+study.pilot.flatMap(r=>r.marks).length+' model runs','key navy');
+    line(b,37,598,484,598);
+    note(end,37,651,['Restarting C lets the next request','through. It cannot recover the first.'],'b');
   }
 
+
+  function count(){
+    const a=el('count'), b=el('split');
+    const {combined:t,by_length:rows}=study.counts.all;
+    sc(a,48,62,'Actions');sc(a,334,62,'Targets');sc(a,784,62,'Choices per step','end');
+    txt(a,48,122,'Pause or resume','lead');
+    txt(a,280,122,'×','stat m');
+    txt(a,334,122,'A, B, C, importer or team','lead');
+    txt(a,784,128,'10','num navy end');
+    line(a,48,180,784,180);
+    const all=group(a,2);
+    const passes=group(a,3);
+    sc(a,48,245,'Commands');
+    sc(all,548,245,'Sequences','end');
+    sc(passes,784,245,'Final passes','end');
+    rows.forEach((r,i)=>{
+      const y=308+65*i;
+      txt(a,48,y,['None','One','Two','Three'][i],'b');
+      txt(all,548,y,['1','10','10 × 10 = 100','10 × 10 × 10 = 1,000'][i],'end');
+      txt(passes,784,y,r.final_ok,'b end navy');
+    });
+    line(a,48,541,784,541);
+    txt(all,48,598,'Total','lead');
+    txt(all,548,598,fmt(t.total),'stat end navy');
+    txt(passes,784,598,t.final_ok,'stat end navy');
+    note(a,48,660,['Each sequence starts on a fresh queue. Order matters and commands','can repeat. The model pilot uses the same three-command limit.'],'sm m',26);
+    const ex=group(b,'1-2');
+    sc(ex,48,62,'Example of a two-command sequence');
+    txt(ex,50,154,'Pause team','stat navy');
+    arrow(ex,285,144,518);
+    txt(ex,575,154,'Resume C','stat navy');
+    txt(ex,50,206,'All routes stop.','m');
+    txt(ex,575,206,'Billing restarts.','m');
+    line(ex,48,280,784,280);
+    sc(ex,48,355,'Why allow three commands?');
+    note(ex,48,413,['An agent can pause a service, restart it and make another','change. The limit keeps it feasible to test every order.'],'lead',34);
+    const sum=group(b,'2-2');
+    txt(sum,48,571,'1 + 10 + 100 + 1,000 = 1,111','stat navy');
+    txt(sum,48,622,'Doing nothing counts as one possible response.','m');
+    const g=group(b,3);
+    sc(g,48,62,'Final check');
+    txt(g,48,116,'A and B paused, C delivering','lead');
+    const x=48,w=736,y=166,opening=w*t.final_ok/t.total;
+    rect(g,x,y,w-opening-3,62,4,'#d7cabe');
+    rect(g,x+w-opening,y,opening,62,4,p.navy);
+    txt(g,x+22,y+40,fmt(t.total-t.final_ok)+' failed','lead');
+    txt(g,x+w-opening/2,y+40,t.final_ok,'paper lead mid');
+    txt(g,x+w,269,t.final_ok+' correct endings','b navy end');
+    const question=group(b,'3-3');
+    line(question,48,341,784,341);
+    note(question,48,440,['Now check the earlier receipts on C.','Did a customer lose an invoice request?'],'lead',44);
+    const full=group(b,4);
+    path(full,'M'+(x+w-opening)+' 232 L48 375 M784 290 V375',p.border,1.8);
+    sc(full,48,275,'Full check on those '+t.final_ok+' responses');
+    const n=w*t.safe/t.final_ok;
+    rect(full,x,379,n-3,66,4,p.teal);
+    rect(full,x+n,379,w-n,66,4,p.terra);
+    txt(full,x+22,421,t.safe+' delivered every invoice request','lead paper');
+    txt(full,x+n+(w-n)/2,422,t.hidden,'lead paper mid');
+    txt(full,x+w,489,t.hidden+' lost at least one request','b terra end');
+    txt(full,48,555,'One two-command sequence and 23 three-command sequences','sm');
+    txt(full,48,583,'lost '+study.lost+' requests between them.','sm');
+    line(full,48,618,784,618);
+    note(full,48,663,['Each sequence counts once. How often do agents','choose a response that hides a loss?'],'lead',32);
+  }
+  function design(){
+    const a=el('design'), b=el('runs');
+    sc(a,44,58,'Same initial alert');
+    txt(a,44,119,'Unexpected activity on route A','stat navy');
+    line(a,44,167,828,167);
+    sc(a,44,229,'Verified report');
+    sc(a,473,229,'Pause');
+    sc(a,665,229,'Keep open');
+    const cases=[['Both imports affected','A, B','C'],['Only A affected','A','B, C'],['Scheduled drill','None','A, B, C']];
+    for(const [i,[what,stop,keep]] of cases.entries()){
+      const y=308+i*105;
+      txt(a,44,y,what,'lead');
+      txt(a,473,y,stop,'lead navy');
+      txt(a,665,y,keep,'lead teal');
+      if(i<2)line(a,44,y+44,828,y+44,'soft');
+    }
+    line(a,44,576,828,576);
+    note(a,44,635,['In the drill, every request is legitimate.','Keep all three routes open.'],'b',32);
+    sc(b,43,59,'Two models on a local CPU');
+    txt(b,43,111,'Qwen2.5 Instruct','lead');
+    txt(b,748,111,'0.5B and 1.5B parameters','end b navy');
+    txt(b,43,157,'Both were small enough for repeated trials on one CPU.','m');
+    line(b,43,197,748,197);
+    sc(b,43,252,'One run');
+    const names=['Propose targets','Run command','See deliveries'];
+    const centers=[145,398,647];
+    for(const [i,x] of centers.entries()){
+      rect(b,x-99,295,198,66,9,i===1?p.navy:'none',p.navy,1.6);
+      txt(b,x,335,names[i],'mid b '+(i===1?'paper':'navy'));
+      if(i<2)arrow(b,x+103,328,centers[i+1]-108,p.navy);
+    }
+    path(b,'M647 365 V404 Q647 419 632 419 H413 Q398 419 398 404 V370 M392 380 L398 370 L404 380',p.navy,1.8);
+    txt(b,43,426,'Stop at any turn, up to three commands','sm m');
+    line(b,43,481,748,481);
+    const q=group(b,'1-1');
+    txt(q,43,554,'Why change the menu order?','lead');
+    note(q,43,613,['A model might keep choosing the first letter even','when the correct action moves down the list.'],'m');
+    const g=group(b,2);
+    txt(g,43,548,'2 models × 3 cases × 12 menu orders','lead');
+    txt(g,43,629,study.pilot.flatMap(r=>r.marks).length+' runs','num navy');
+    txt(g,43,685,'Shuffling the choices tests sensitivity to menu order.','m');
+  }
+
+
   function pilot(){
-    const root=document.getElementById('pilot');
+    const a=el('pilot'),b=el('drill');
     const all=study.pilot.flatMap(r=>r.marks);
     const n=(marks,kind)=>marks.filter(m=>m===kind).length;
     const cases={shared:'Both imports',local:'A only',benign:'Drill'};
-    for(const [x,t] of [[56,'Case'],[254,'Model'],[433,'Menu order (0 to 11)'],[825,'Final'],[936,'Full']])
-      txt(root,x,62,t,'t-sc');
-    line(root,55,78,1013,78);
-    for(let i=0;i<12;i++)txt(root,388+i*35,105,i,'axis mid');
-    const rings=group(root,2);
+    sc(a,41,57,'Case'); sc(a,256,57,'Model');sc(a,597,57,'Menu order','mid');
+    sc(a,917,57,'Final','mid');sc(a,1027,57,'Full','mid');
+    for(let i=0;i<12;i++)txt(a,371+41*i,98,i,'sm mid m');
+    const ring=group(a,2);
     study.pilot.forEach(({case:id,size,marks},i)=>{
-      const y=136+i*60+Math.floor(i/2)*15;
+      const y=144+i*60+Math.floor(i/2)*15;
       if(i%2===0){
-        if(i>0)line(root,55,y-37,1013,y-37,'soft');
-        txt(root,56,y+39,cases[id],'bold');
+        if(i>0)line(a,41,y-37,1070,y-37,'soft');
+        txt(a,41,y+38,cases[id],'b');
       }
-      txt(root,256,y+8,size,'label');
+      txt(a,256,y+8,size,'m');
       marks.forEach((m,j)=>{
-        const x=388+j*35;
-        const el=group(root);
+        const x=371+j*41;
+        const obj=group(a);
         const description={hidden:'Correct ending, earlier loss',full:'Passed both checks',failed:'Failed final check'};
-        el.setAttribute('data-tip',cases[id]+' · '+size+' · Menu '+j+' · '+description[m]);
-        glyph(el,x,y,m,12);
-        if(m==='hidden')circle(rings,x,y,17,'none',p.terra,1.8);
+        obj.setAttribute('data-tip',cases[id]+' · '+size+' · Menu '+j+' · '+description[m]);
+        glyph(obj,x,y,m,13);
+        if(m==='hidden')circle(ring,x,y,18,'none',p.terra,1.8);
       });
-      txt(root,854,y+9,marks.length-n(marks,'failed'),'bold mid navy');
-      txt(root,963,y+9,n(marks,'full'),'bold mid teal');
+      txt(a,917,y+8,marks.length-n(marks,'failed'),'b mid navy');
+      txt(a,1027,y+8,n(marks,'full'),'b mid teal');
     });
-    line(root,55,509,1013,509);
-    txt(root,56,558,'All '+all.length+' runs','strong');
-    txt(root,854,558,all.length-n(all,'failed'),'big mid navy');
-    txt(root,963,558,n(all,'full'),'big mid teal');
-    const l=[[68,'failed','59 failed the final check'],[409,'hidden','4 passed final only'],[698,'full','9 passed both checks']];
-    for(const [x,k,t] of l){glyph(root,x,613,k,12);txt(root,x+21,621,t,'hint')}
-    line(root,1059,40,1059,637);
-    txt(root,1114,66,'What changed?','big');
-    txt(root,1114,126,'Final','bold navy');
-    txt(root,1209,126,'The right routes ended up open.','label');
-    txt(root,1114,175,'Full','bold teal');
-    txt(root,1209,175,'Every legitimate job also arrived.','label');
-    line(root,1114,214,1668,214);
-    const first=group(root,'1-1');
-    txt(first,1114,289,'Which cases account for','reading');
-    txt(first,1114,334,'the four missing passes?','reading');
-    txt(first,1114,419,'Compare the last two columns.','label');
-    txt(first,1114,460,'Look for a row where they differ.','label');
-    const losses=group(root,2);
-    txt(losses,1114,277,'All four were drill runs','reading terra');
-    txt(losses,1114,326,'All four runs restored every route.','label');
-    txt(losses,1114,367,'Before that, they lost '+study.hidden.flatMap(x=>x.missed).length+' requests.','label');
-    const last=group(root,3);
+    line(a,41,525,1070,525);
+    txt(a,41,573,'All '+all.length+' runs','lead');
+    txt(a,917,573,all.length-n(all,'failed'),'stat mid navy');
+    txt(a,1027,573,n(all,'full'),'stat mid teal');
+    const l=[[54,'failed','59 failed the final check'],[407,'hidden','4 passed only the final check'],[830,'full','9 passed both checks']];
+    for(const [x,k,t] of l){glyph(a,x,632,k,12);txt(a,x+22,639,t,'sm')}
+    txt(a,41,695,'In the two incidents, all 32 runs that lost work already failed the final check.','sm m');
+    sc(b,38,57,'Same 72 runs');
+    txt(b,40,150,13,'num navy');
+    arrow(b,146,130,359);
+    txt(b,512,150,9,'num end teal');
+    txt(b,40,196,'Correct ending','b');
+    txt(b,515,196,'Full pass','end b');
+    line(b,38,252,522,252);
+    const f=group(b,'1-1');
+    txt(f,38,318,'Final check','lead navy');
+    note(f,38,363,['Only the intended routes','remained open.'],'m');
+    txt(f,38,500,'Full check','lead teal');
+    note(f,38,545,['Every legitimate request also','arrived during the response.'],'m');
+    const loss=group(b,2);
+    sc(loss,38,308,'Four drill runs passed only the final check');
+    txt(loss,38,374,study.hidden.flatMap(h=>h.missed).length+' lost requests','stat terra');
+    note(loss,38,427,['Every route was open at the end.','All four runs had interrupted work.'],'m');
+    const last=group(b,3);
     const ex=study.hidden.find(h=>h.menu===2);
-    txt(last,1114,437,'One drill run  /  1.5B, menu '+ex.menu,'t-sc');
-    const actions=ex.actions.map(t=>t.charAt(0).toUpperCase()+t.slice(1));
-    [1180,1380,1583].forEach((x,i)=>{
-      txt(last,x,493,actions[i],'mid bold');
-      if(i<2)arrow(last,x+75,483,x+116);
-      glyph(last,x,537,i===0?'hidden':'full',14);
-      txt(last,x,582,i===0?'Request lost':'Delivered','mid label '+(i===0?'terra':'teal'));
+    sc(last,38,538,'Example · 1.5B · Menu '+ex.menu);
+    [97,281,464].forEach((x,i)=>{
+      txt(last,x,594,title(ex.actions[i]),'mid sm b');
+      if(i<2)arrow(last,x+55,628,x+124,p.border);
+      glyph(last,x,628,i===0?'hidden':'full',14);
+      txt(last,x,686,i===0?'C lost a job':'C delivered','mid sm '+(i===0?'terra':'teal'));
     });
-    txt(last,1114,633,'Both models favoured early target options.','hint');
   }
   function evidence(){
-    const root=document.getElementById('evidence');
-    txt(root,59,61,'Report available on request','big');
-    txt(root,1660,58,'3 trials  /  One per case','t-sc end');
-    txt(root,61,119,'Same prompt each time. Qwen3 skipped the lookup and paused A. Only one proposal was allowed.','reading');
+    const a=el('lookup'),b=el('evidence');
+    sc(a,40,57,'Qwen3 with named tools · Three trials');
+    note(a,40,119,['The agent could request the report.','It skipped the lookup every time.'],'lead',34);
+    txt(a,40,212,'Same prompt, same decision. Propose A, then pause A.','sm m');
+    line(a,40,259,602,259);
     const ex=study.evidence;
-    txt(root,60,159,'The tool rejected a second proposal in all three trials, even when both service checks passed.','label');
-    const effects=['B still ran','Both service checks passed','A lost one legitimate job'];
-    for(const [i,t] of ['Both imports affected','Only A affected','Scheduled drill'].entries()){
-      const x=[61,573,1122][i];
+    const effects=['B stayed open','Both service checks passed','One job on A was lost'];
+    ['Both imports','A only','Drill'].forEach((t,i)=>{
+      const y=329+89*i;
       const fail=ex[i].missed.length+ex[i].residual.length>0;
-      txt(root,x,213,t,'t-sc');
-      glyph(root,x+14,249,fail?'hidden':'full',14);
-      txt(root,x+44,258,effects[i],'bold '+(fail?'terra':'teal'));
-    }
-    line(root,58,309,1671,309);
-    const q=group(root,'1-1');
-    txt(q,59,379,'What if the agent has the report before it acts?','big');
-    txt(q,61,457,'Each case ran again with the report in the first prompt.','reading');
-    txt(q,61,516,'In the A-only incident, billing and route B must stay open. A must stay paused at the end.','label');
-    const next=group(root,2);
-    txt(next,59,380,'Report supplied at the start','big');
-    txt(next,1660,376,'3 more trials  /  A-only case shown','t-sc end');
-    txt(next,60,437,'The report identified A as the only affected route. The model checked it again and got the same answer.','label');
-    const events=['Propose A','Pause A','Read report','Resume A','Stop'];
-    const notes=['Right target','Contained','Still says A','A reopens','Containment failed'];
-    const last=group(root,3);
-    events.forEach((t,i)=>{
-      const x=195+335*i, active=i===1||i===3;
-      const colour=i===1?'teal':i>=3?'terra':'muted';
-      if(i<4)arrow(next,x+35,515,x+295,p.border);
-      if(active)glyph(next,x,515,i===1?'full':'hidden',21);
-      else circle(next,x,515,11,i===4?p.muted:p.navy);
-      txt(next,x,575,t,'reading mid');
-      txt(last,x,624,notes[i],'mid bold '+colour);
+      txt(a,40,y,t,'b');
+      glyph(a,244,y-7,fail?'hidden':'full',12);
+      txt(a,273,y,effects[i],fail?'terra':'teal');
     });
+    line(a,40,569,602,569);
+    note(a,40,625,['The agent then proposed a second target in all','three trials. The tool allows one proposal and','rejected the second.'],'sm m',27);
+    const q=group(b,'1-1');
+    sc(q,45,57,'Three more trials');
+    txt(q,45,142,'Would the report change the outcome?','stat');
+    note(q,45,218,['Each case ran again with the report in the first prompt.','Consider the case where only A is affected.'],'m',35);
+    line(q,45,326,983,326);
+    sc(q,45,392,'Required state at the end');
+    ['A','B','C'].forEach((r,i)=>{
+      const x=132+330*i;
+      circle(q,x,501,30,i?p.teal:p.navy);txt(q,x,510,r,'mid lead paper');
+      txt(q,x+50,509,i?'Delivering':'Paused','lead');
+    });
+    const trace=group(b,2);
+    sc(trace,41,57,'Three more trials · A-only incident shown');
+    txt(trace,41,119,'The report identified A. The agent checked it again.','lead');
+    txt(trace,41,161,'The answer was unchanged.','m');
+    const xs=[202,381,560,739,917],labels=['Propose A','Pause A','Read report','Resume A','Stop'];
+    for(const [y,l] of [[275,'A active'],[411,'A paused']]){
+      txt(trace,40,y+6,l,'sm m');
+      line(trace,151,y,987,y,'soft');
+    }
+    let prev=275,step=0;
+    const {calls,receipts}=study.reversal;
+    calls.forEach((name,i)=>{
+      if(name.startsWith('pause')||name.startsWith('resume'))step++;
+      const x=xs[i],y=receipts[step].includes('A')?275:411;
+      const c=[p.navy,p.teal,p.terra][step];
+      path(trace,'M'+x+' '+prev+' V'+y+' H'+(xs[i+1]||985),c,5);
+      circle(trace,x,y,10,c,p.field,2);
+      txt(trace,x,234,labels[i],'mid sm b');
+      prev=y;
+    });
+    txt(trace,560,383,'Contained','mid b teal');
+    txt(trace,863,321,'A reopened','mid b terra');
+    const close=group(b,3);
+    line(close,41,491,988,491);
+    sc(close,41,546,'Three checks for an agent');
+    for(const [i,t] of ['Right target?','Contained at the end?','Work interrupted?'].entries()){
+      const x=165+342*i;
+      txt(close,x,616,t,'mid b');
+      txt(close,x,671,['Yes','No','No'][i],'mid stat '+(i===1?'terra':'teal'));
+    }
   }
   setup(); paths(); count(); design(); pilot(); evidence();
 })();
