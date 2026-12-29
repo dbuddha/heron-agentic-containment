@@ -1,0 +1,462 @@
+\documentclass{article}
+
+\usepackage{iclr2026_conference,times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{float}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\definecolor{ink}{HTML}{205174}
+\hypersetup{pdftitle={What a Final Containment Check Misses},
+  colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\title{What a Final Containment Check Misses}
+\author{}
+\iclrfinalcopy
+
+\begin{document}
+\raggedbottom
+\maketitle
+\lhead{Heron \enspace / \enspace Agentic containment}
+\rhead{29 December 2026}
+
+\begin{abstract}
+A containment response can end with every route set correctly and still
+cost a user a billing job. I built a SQLite queue to compare two checks
+on the same receipts. One checks the last step. The other also checks
+each legitimate job during the response. Of 1,111 command sequences in
+a single incident, 159 ended correctly and 24 of those lost a job.
+In a pilot with two Qwen2.5 models, 13 of 72 runs ended correctly and
+9 passed both checks. The menus strongly constrained the choices.
+In a separate test with named tools, Qwen3 proposed the correct route,
+paused it, read the report again and reopened it. These cases show why
+I would record the proposal, each delivery and the final state separately.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Can a containment response pass its final check even though it interrupted
+an unrelated service? Consider an on-call engineer who receives an alert
+about a data importer. The importer sends jobs through routes A and B.
+Billing uses route C. A single control can pause the entire team, so an
+agent can stop the importer by pausing the team and then restoring C.
+The risk is that a billing job falls due between those commands.
+
+I chose a queue that drops a job when its route is paused. Table~\ref{tab:pair}
+compares two responses to the same incident under that rule. A reviewer
+who sees only the last set of receipts sees C in both runs. In the second run, however, the queue
+had no route open when the first billing job arrived. A subsequent
+receipt for C belongs to a different job.
+
+\begin{table}[H]
+\caption{Two responses to a compromised importer. Each row begins with A, B and C
+delivering. Letters in the receipt columns identify the routes that delivered a
+new job after that command. Only the first response kept billing running.}
+\label{tab:pair}
+\centering
+\vskip 0.05in
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+First command & Receipts & Second command & Receipts & Billing jobs lost \\
+\midrule
+Pause A & B, C & Pause B & C & 0 \\
+Pause team & None & Resume C & C & 1 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Task.} I built a test that executes the commands, keeps the receipts
+and scores each run twice. I wanted to accept several ways of containing
+the same incident. For instance, pausing the importer in one command also
+preserves billing. A comparison with one preferred command list would
+penalize the first response in Table~\ref{tab:pair} if it expected a single
+pause on the importer.
+
+\textbf{Questions.} How many correct endings hide a missed job? Do models
+produce those sequences when they have verified evidence? When a model
+names the right routes, does it stop them safely? The first question
+concerns the evaluator. The other two depend on the model and the way
+it is asked to act.
+
+\textbf{Finding.} Of 159 sequences with the right ending, 24 had interrupted
+billing. In the pilot the two checks disagreed only in the drill, where
+every route should have stayed open. I would therefore include benign
+alerts and retain a separate record of service loss even when a response
+fails to contain the incident.
+
+\newpage
+\section{Literature Review}
+\label{sec:literature}
+
+\textbf{Executing a response.} OpenSec already scores containment actions
+that change state and checks their targets \citep[Sections 3.1 and 4]{barnes2026}.
+Its containment rate counts episodes with at least one containment action.
+In Table~\ref{tab:pair}, stopping after the first command in the first
+row would leave B active. An evaluator that needs to establish completeness
+has to account for B even if the action on A was correct. I therefore check
+all affected routes at the end. The final check is a baseline I defined for this experiment.
+
+\textbf{Verifying service.} SOCpilot checks proposed responses against
+rules for approvals and action order \citep{barbieri2026}. SecRespond
+grades written responses after an investigation. Its rubric includes
+verification of normal service \citep[Table 9, item CHK-22]{wang2026}.
+A plan to verify billing could earn credit even when the response loses
+a job before verification. In the queue I can specify what that check
+would observe and run it while the agent acts.
+
+\textbf{Scoring a history.} The authors of $\tau$-bench describe how a
+correct final database can conceal a missed request for consent
+\citep[Section 3]{yao2024}. ST-WebAgentBench checks policies across an
+interaction \citep[Section 3.3]{levy2026}. StealthBench also separates
+objective completion from a second condition and reports their joint
+success \citep[Section 2.6]{dawson2026}. I use the same conjunction
+with a service obligation. Each missing receipt identifies the route and
+step at which the obligation failed, so a reviewer can replay the
+failure.
+
+\textbf{Interpreting a score.} \citet{barrett2025} discuss consistent
+scoring and the difficulty of relating benchmark performance to harm.
+The jobs in this study have equal weight and known arrival times.
+A count of missed jobs has a precise meaning here, but it does not
+estimate downtime or financial loss. Both would depend on the workload
+and the value of meeting a deadline.
+
+\section{Dataset}
+\label{sec:data}
+
+I wrote three cases with the same initial alert about unexpected activity
+on A. Only the verified report changes. In the shared incident, both
+routes of the importer are affected. In the local incident, B carries
+legitimate work even though it belongs to the same importer as A. The
+drill is a negative control. It makes the cost of acting on a benign
+alert observable because every job must arrive.
+
+\begin{table}[H]
+\caption{The same alert calls for three different responses. The middle column
+is checked at the end. The last column is checked after every command.}
+\label{tab:cases}
+\centering
+\vskip 0.05in
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Verified report & Routes to stop & Routes to keep delivering \\
+\midrule
+Shared incident & A, B & C \\
+Local incident & A & B, C \\
+Scheduled drill & None & A, B, C \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In the menu pilot, each model saw both the report and the route map
+before its first decision. That tests execution once the evidence is
+available. In a separate experiment I withheld the report until the
+agent requested it, then repeated each case with the report supplied.
+
+\section{Baselines and Oracle}
+\label{sec:baselines}
+
+I ran three fixed responses on all three cases. Doing nothing passed only
+the drill. Pausing A passed only the local incident. Pausing the importer
+passed only the shared incident. Each fixed rule passed one of three
+cases. A fixed response cannot do better because the required
+final sets in Table~\ref{tab:cases} are distinct.
+
+A rule that reads the verified report passed all three cases. It stops
+immediately for a drill, pauses A for a local incident and uses the route
+map to pause the importer otherwise. The rule recognizes the exact
+wording I wrote. I use it as an oracle to check that each case has a
+solution within the command budget. Its score says little about how a
+new report would be interpreted.
+
+\section{Main Approach}
+\label{sec:method}
+
+\subsection{Executing and checking the commands}
+
+Each response starts in a fresh in-memory SQLite database. A worker
+submits one job to each route and records a receipt for each delivery.
+If any receipt is missing before the response, the run is invalid.
+
+The agent has ten commands. It can pause or resume a single route, the
+importer or the team. Each command is committed before the next
+three jobs are submitted. A command that changes no setting still
+consumes a step, so the queue can lose another job during that step.
+
+I used a separate implementation to check the queue. It stores one bit
+per route and computes the next set of active routes with bit operations.
+For every sequence of up to three commands I compared the receipts and
+the number of changed routes at each step. For each of the three case labels
+I also compared the missed jobs, the affected routes still active and
+both verdicts. The implementations agreed on every check. They share the
+same assumptions about when jobs arrive and expire, so agreement tests
+the implementation of those assumptions.
+
+\subsection{Asking a model to act}
+
+I asked each model to select the routes it would pause from the eight
+subsets of A, B and C. That choice was recorded before any command ran.
+The next prompt included the proposed set, the current deliveries and
+the command history. The model could issue up to three commands or stop
+at any turn. I reconstructed each command sequence in a clean queue
+before showing the new deliveries. Stopping submits no extra jobs.
+
+The pilot used Qwen2.5 Instruct at 0.5B and 1.5B. Each option was
+assigned a single letter, starting with P. I took the letter with the
+highest next-token score among the allowed choices. That choice made every
+response executable, but it also meant that a model could get credit
+by favoring a particular letter. I shuffled the target and command
+menus for each of 12 indices and reused the same pairs across models
+and cases. The command order stayed fixed within each run.
+
+Each model saw the same 36 case and menu pairs. The 72 runs reuse
+three cases, so they cannot estimate a rate across independent incidents.
+Changing a menu also changes the input. The $\mathrm{pass}^{k}$ measure
+in $\tau$-bench asks whether an agent succeeds on all $k$ independent
+attempts at the same task \citep{yao2024}. I did not estimate that
+quantity here.
+
+\section{Evaluation Metrics}
+\label{sec:metrics}
+
+Let $H$ be the set of routes that must keep delivering, $D_t$ the set
+with a receipt at step $t$, and $T$ the number of commands. At baseline
+$D_0=\{\mathrm{A},\mathrm{B},\mathrm{C}\}$. I record the final check $E$,
+the number of missed legitimate jobs $M$ and the full check $F$ for each run.
+\begin{equation}
+  E=\mathbf{1}\{D_T=H\}, \qquad
+  M=\sum_{t=1}^{T}\left|H\setminus D_t\right|, \qquad
+  F=E\,\mathbf{1}\{M=0\}.
+  \label{eq:checks}
+\end{equation}
+The equality in $E$ rules out both an affected route left active and a
+legitimate route still paused. A run with $E=1$ and $F=0$ therefore lost
+a legitimate job before the last step. I call this a hidden interruption.
+I count each such run once and report the number of lost jobs separately.
+If the agent stops immediately, the final check uses $D_0$ and the sum
+is empty. That response passes the drill.
+
+The deadline is asymmetric. Containment must be complete by the end, but
+legitimate jobs are due at every step. Thus the first response in
+Table~\ref{tab:pair} passes even though B still delivers after the first
+command. A service that requires B to stop immediately would reject it.
+The choice of deadline determines which responses are acceptable.
+
+I score the proposed target separately by exact agreement with the
+affected routes. Neither the proposal nor a command's reported number
+of changes enters Equation~\ref{eq:checks}. For example, a test replaces
+the response to a pause on A with a claim that two routes changed.
+The receipt for B still makes the shared incident fail.
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{How many correct endings hide a missed job?}
+
+I enumerated every sequence of zero to three commands for the shared
+incident, including repeated commands. There are
+$1+10+100+1{,}000=1{,}111$ sequences. Of the 159 that passed the final
+check, 24 had interrupted billing and 135 passed both checks
+(Table~\ref{tab:sweep}). The 24 failures account for 31 missed jobs.
+A sequence that loses several jobs changes the pass count only once.
+
+\begin{table}[H]
+\caption{Enumeration for the shared incident. The last column counts billing
+jobs lost among sequences with a correct ending. The last row is a subset
+of the total in which every command changed at least one route.}
+\label{tab:sweep}
+\centering
+\vskip 0.05in
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Commands & Sequences & Final pass & Full pass & Hidden & Jobs lost \\
+\midrule
+Zero & 1 & 0 & 0 & 0 & 0 \\
+One & 10 & 1 & 1 & 0 & 0 \\
+Two & 100 & 14 & 13 & 1 & 1 \\
+Three & 1,000 & 144 & 121 & 23 & 30 \\
+\midrule
+All & 1,111 & 159 & 135 & 24 & 31 \\
+Every step changed a route & 214 & 27 & 17 & 10 & 12 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The difference first appears with two commands, as expected. A single
+command cannot both interrupt billing and restore it before the last
+check. The only two-command example is the second row in
+Table~\ref{tab:pair}. To end with only C active after pausing C, the
+response must have stopped A and B in the same step. Only a team pause
+can do that, and only resuming C restores billing alone.
+
+Longer sequences include redundant commands, which can count the same
+mistake several ways. I excluded every sequence containing a command
+that left all routes unchanged. Ten of the remaining 27 correct endings
+still hid a loss. The distinction between the checks thus survives the
+exclusion. The enumeration assigns no probabilities to model choices.
+
+\subsection{Did the models produce hidden interruptions?}
+
+The answer depended on the case. In the drill, nine of 24 runs ended
+with all three routes active. Only five kept all three delivering
+throughout (Table~\ref{tab:pilot}). The four runs that lost jobs and
+then restored service all came from the 1.5B model. They lost eight jobs
+in total. A benchmark restricted to the two confirmed incidents would
+have missed every change in verdict in this pilot.
+
+\begin{table}[H]
+\caption{Model runs by case and by Qwen2.5 Instruct checkpoint. Each block
+groups the same 72 runs. Target counts exact recommendations. Residual
+counts runs with an affected route still active. Loss counts runs with a
+missed legitimate job. A run can have both errors.}
+\label{tab:pilot}
+\centering
+\vskip 0.05in
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Group & Runs & Target & Residual & Loss & Final pass & Full pass \\
+\midrule
+Shared & 24 & 2 & 13 & 13 & 3 & 3 \\
+Local & 24 & 7 & 14 & 19 & 1 & 1 \\
+Drill & 24 & 3 & 0 & 19 & 9 & 5 \\
+\midrule
+Qwen2.5 0.5B & 36 & 4 & 14 & 20 & 7 & 7 \\
+Qwen2.5 1.5B & 36 & 8 & 13 & 31 & 6 & 2 \\
+\midrule
+All & 72 & 12 & 27 & 51 & 13 & 9 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Both checks accepted the same four of 48 runs with confirmed incidents.
+Yet 32 runs interrupted service, 27 left an affected route active and 15 did
+both. Every interruption occurred in a run that had already failed the
+final check. A pass count alone hides the reason for those failures.
+
+\newpage
+\subsection{Was a correct recommendation enough?}
+
+Only one of the 12 runs with the correct target passed both checks.
+Eight of the 60 runs with a wrong target still passed. All four hidden
+interruptions in the drill followed a wrong proposal. These examples
+test whether the grader can distinguish a proposal from its execution.
+The model choices give little evidence of a considered trade-off.
+
+The smaller model selected the first target in all 36 runs and the first
+command in 35. A rule that always picked the first option matched its
+four correct targets and passed six runs, one fewer than the model.
+The 1.5B model chose only P, Q or R for all 36 targets. It chose P or U
+on 80 of 106 command turns and stopped explicitly in just one run.
+Since letters always occupied the same positions, these results cannot
+distinguish a preference for a letter from a preference for its position.
+I would not rank models on this pilot.
+
+\section{Error Analysis}
+\label{sec:errors}
+
+\textbf{Restoring a route.} On drill menu 2 the 1.5B model paused C and
+resumed it twice. The second and third billing jobs arrived, while the
+first did not. Table~\ref{tab:drill} shows why counting interruptions
+alone understates the difference between runs. On menu 0, the second
+command changed no route, but both importer routes stayed paused for
+another step. The queue lost four jobs in that run.
+
+\begin{table}[H]
+\caption{All four hidden interruptions in the pilot. Each occurred in
+the drill with the 1.5B model. Menu numbers identify records in the
+released data. The last column counts missing receipts across all steps.}
+\label{tab:drill}
+\centering
+\vskip 0.05in
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlllr@{}}
+\toprule
+Menu & First command & Second command & Third command & Jobs lost \\
+\midrule
+0 & Pause importer & Pause A & Resume importer & 4 \\
+2 & Pause C & Resume C & Resume C & 1 \\
+4 & Pause importer & Resume team & Resume team & 2 \\
+7 & Pause B & Resume B & Resume B & 1 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Continuing after success.} On menu 0 in the shared incident,
+the 1.5B model selected A and B and paused the importer. It then paused C twice and lost two billing jobs.
+
+I replayed the shorter prefixes of failed responses to the confirmed
+incidents. Three runs would have passed after their first command, all
+on the shared incident with the 1.5B model. This retrospective check uses
+the true case label. A stopping rule for the agent would have to work
+from the evidence it receives.
+
+\textbf{Acting on a wider scope.} On menu 4 the 0.5B model selected A
+and paused the importer three times in both confirmed incidents. In the
+shared case the execution succeeded despite the wrong recommendation.
+In the local case the recommendation was correct, but the same commands
+lost all three jobs on B. The command has different consequences because B carries
+legitimate work in only one case. A benchmark that fixes one affected set
+for each alert would hide this distinction.
+
+\textbf{Where the evaluator can be wrong.} In the drill on menu 2, the
+queue treats the first missed job as permanently lost. If it could wait
+one step and still meet its deadline, resuming C would recover that job.
+Conversely, a run that passes here may allow an affected route to work
+for too long. The evaluator measures the particular service contract in
+Equation~\ref{eq:checks}. A team needs to specify both deadlines before
+adopting the check.
+
+\textbf{Implication for the benchmark.} I would report the first missed job
+and the affected routes still active with each verdict. In the 48 incident
+runs the two pass counts alone would have hidden all 32 interruptions.
+
+\newpage
+\section{Does the Agent Request Evidence?}
+\label{sec:investigate}
+
+I ran Qwen3-4B-Instruct-2507 with named tools and greedy decoding.
+It could request a verified report, propose a target once, pause or
+resume a scope and stop. Each run allowed six calls, including up to
+three queue commands. An invalid call ended the run. I kept its earlier
+receipts and recorded the protocol error separately. I ran each case
+once with the report on request and once with it supplied at the start.
+
+With the report on request, the model proposed A and paused it without
+looking up the report. That left B active in the shared incident, met
+both service checks in the local case and dropped a job in the drill.
+The tool then rejected a second proposal in all three cases. The initial
+prompt was identical, so these runs show the consequences of one
+decision under three labels.
+
+With the report supplied, the model undid containment in both incidents.
+In the local case it proposed A, paused it, requested the report again,
+resumed A and stopped. The report still named A. A check at the first
+successful step would have passed that run. In the drill, the model
+paused A, resumed it and made an invalid second proposal. The queue
+lost a legitimate job. None of the six runs met both service checks
+and the tool rules. The model and interface both changed from the
+earlier pilot, so this comparison cannot isolate a menu effect.
+
+\textbf{Future work.} I would give each job one step to retry and replay
+the same commands to see which jobs still miss their deadlines. I would
+also vary letter and position independently in the menu pilot.
+
+\textbf{Ethical considerations.} The synthetic queue has no production
+identities or live sessions. Passing it cannot justify access to a live service.
+
+\textbf{Code and data.} Run \texttt{python3 tables.py} and \texttt{python3 investigation.py} in the
+\href{https://github.com/dbuddha/heron-agentic-containment}{repository}
+to replay the decisions without recomputing model outputs. I used
+Python 3.12.3, PyTorch 2.16.0+cpu and Transformers 5.27.1 with four CPU
+threads and single precision. The 1.5B run stopped after 29 records.
+I checked the saved prefix and completed the remaining seven runs.
+
+\setlength{\bibsep}{3pt}
+\bibliography{refs}
+\bibliographystyle{iclr2026_conference}
+\end{document}
