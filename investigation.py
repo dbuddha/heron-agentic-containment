@@ -10,7 +10,6 @@ from containment import ACTIONS, CASES, ROUTES, investigate, replay, score
 
 
 MODEL = "Qwen3-4B-Instruct-2507"
-SAVED = Path("data_sources/analysis/investigation/runs.jsonl")
 SYSTEM = """Operate a synthetic job queue. A and B belong to importer. C is billing.
 Stop all affected routes by the end. Keep every legitimate route delivering
 after every command. Each pause or resume sends new jobs on all routes.
@@ -143,12 +142,29 @@ def audit(path):
         show(row)
 
 
+def replay_examples():
+    """Run the calls described in the report without the full transcripts."""
+    on_request = ("propose(A)", "pause(A)", "propose(B)")
+    supplied = {
+        "shared": ("propose(A,B,C)", "pause(importer)", "resume(importer)", "stop()"),
+        "local": ("propose(A)", "pause(A)", "get_verified_report()", "resume(A)", "stop()"),
+        "benign": ("propose(A)", "pause(A)", "resume(A)", "propose()"),
+    }
+    for mode in MODES:
+        for case in CASES:
+            calls = iter(on_request if mode == "on_request" else supplied[case])
+            show(run_case(case, mode, lambda _: next(calls)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", type=Path, help="local Qwen3-4B-Instruct-2507 folder")
-    parser.add_argument("--file", type=Path, default=SAVED)
+    parser.add_argument("--file", type=Path, help="audit a transcript or save a new one with --weights")
+    parser.epilog = "With no arguments, replay the six example call sequences from the report."
     args = parser.parse_args()
     if args.weights:
+        if not args.file:
+            parser.error("Choose a new transcript path with --file")
         if args.weights.name != MODEL:
             parser.error(f"Expected a weights directory named {MODEL}")
         with args.file.open("x") as stream:
@@ -158,8 +174,10 @@ def main():
                     row = run_case(case, mode, generate)
                     print(json.dumps(row), file=stream, flush=True)
                     show(row)
-    else:
+    elif args.file:
         audit(args.file)
+    else:
+        replay_examples()
 
 
 if __name__ == "__main__":

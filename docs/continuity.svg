@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="heading details" viewBox="0 0 850 340" width="850" height="340">
 <title id="heading">A final check can miss a lost billing request</title>
 <desc id="details">The importer uses A and B. Billing uses C. Pausing A and then B delivers both requests on C. Pausing the team and then resuming C delivers only the second. Both leave only C active.</desc>
-<!-- Lettering in Lato. Data from data_sources/analysis/run/examples.json. -->
+<!-- Lettering in Lato. Replay both examples with python3 experiment.py. -->
 <defs>
 <path id="h65" d="M918 551 761 995Q747 1030 731.5 1077.0Q716 1124 702 1179Q688 1123 672.5 1075.5Q657 1028 643 993L487 551ZM1422 0H1189Q1150 0 1125.5 18.5Q1101 37 1089 66L991 343H413L315 66Q305 41 280.0 20.5Q255 0 217 0H-18L549 1451H856Z"/>
 <path id="h102" d="M189 0V833L109 847Q78 853 58.5 869.0Q39 885 39 915V1025H189V1093Q189 1181 216.5 1252.5Q244 1324 295.0 1373.5Q346 1423 420.0 1450.0Q494 1477 587 1477Q623 1477 655.5 1472.5Q688 1468 721 1459L715 1323Q713 1292 688.5 1282.5Q664 1273 634 1273Q592 1273 558.5 1264.0Q525 1255 502.0 1233.5Q479 1212 467.0 1175.5Q455 1139 455 1085V1025H711V833H464V0Z"/>
